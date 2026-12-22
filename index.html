@@ -245,7 +245,7 @@ details p{margin-top:12px;color:#C9CFC2}
 :root{color-scheme:dark}
 .btt{bottom:28px}
 .hero h1{font-size:clamp(38px,4.7vw,62px);min-height:5.1em}
-.filme{overflow:hidden;padding:0}.filme video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#070A07}
+.filme{overflow:hidden;padding:0;position:relative}.somb{position:absolute;right:2.6%;bottom:11%;z-index:2;border:0;border-radius:999px;padding:12px 18px;background:var(--lime);color:#0A0D08;font:700 15px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}.somb:focus-visible{outline:3px solid #fff;outline-offset:2px}.somb[hidden]{display:none}@media (max-width:760px){.somb{position:static;display:block;width:100%;border-radius:0;padding:14px;font-size:16px;box-shadow:none}}.filme video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#070A07}
 @media (max-width:760px){.filme video{aspect-ratio:4/5}}
 .shotwrap.mock{display:flex;align-items:center;justify-content:center;padding:18px}
 .modo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px}
@@ -331,8 +331,8 @@ kbd{font:500 14px var(--mo);border:1px solid rgba(255,255,255,.25);border-bottom
 <p class="kick rv">● Gravado em disputa real</p>
 <h2 class="rv" style="margin-bottom:18px;max-width:980px">No tempo de ler esta frase, <span class="glow">ele já deu três lances.</span></h2>
 <p class="rv" style="color:#C9CFC2;max-width:720px;margin-bottom:34px">Três itens abertos e menos de dois minutos no relógio. Do primeiro clique à confirmação do terceiro lance, foram 4,7 segundos.</p>
-<div class="box neon filme rv"><video id="filme" poster="disputa.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="O robô envia três lances em 4,7 segundos na etapa aberta e depois o lance final na etapa fechada"><source src="disputa-celular.mp4" type="video/mp4" media="(max-width:760px)"><source src="disputa.mp4" type="video/mp4"></video></div>
-<p class="mut small" style="margin-top:14px">Imagem em câmera lenta, com o relógio em tempo real. Na etapa fechada, cortamos a espera: a janela do portal demorou, e o robô enviou o lance na segunda tentativa.</p>
+<div class="box neon filme rv"><video id="filme" poster="disputa.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="O robô envia três lances em 4,7 segundos na etapa aberta e depois o lance final na etapa fechada"><source src="disputa-celular.mp4" type="video/mp4" media="(max-width:760px)"><source src="disputa.mp4" type="video/mp4"></video><button type="button" class="somb" id="som">🔊 Ouvir a explicação</button></div>
+<p class="mut small" style="margin-top:14px">Imagem em câmera lenta, com o relógio em tempo real. A narração explica cada parte: toque em “Ouvir a explicação” para ligar o som. Na etapa fechada, cortamos a espera: a janela do portal demorou, e o robô enviou o lance na segunda tentativa.</p>
 </section>
 
 <section id="portais" class="sec wrap">
@@ -483,6 +483,7 @@ document.querySelectorAll('[data-comprar]').forEach(a=>{
 document.getElementById('listaPortais').innerHTML=['Compras.gov.br','Licitações-e (BB)','BLL Compras','BNC','Licitanet','Licitar Digital / AMM Licita','Portal de Compras Públicas','BBMNET','Compras BR','Licita Mais Brasil','Sislog (Goiás)','Banrisul / Compras RS','SCPI / Fiorilli','eLicita (IPM)','SlicX'].map(p=>'<span>'+p+'</span>').join('');
 
 if(matchMedia('(max-width:760px)').matches)document.getElementById('filme').poster='disputa-celular.jpg';
+(()=>{const v=document.getElementById('filme'),b=document.getElementById('som');b.onclick=()=>{v.loop=false;v.muted=false;v.volume=1;v.currentTime=0;v.play()};v.addEventListener('volumechange',()=>{b.hidden=!v.muted});v.addEventListener('ended',()=>{b.textContent='🔊 Ouvir de novo';b.hidden=false})})();
 const nd=document.getElementById('nd'),ni=document.getElementById('ni');
 const somar=()=>{document.getElementById('ndv').textContent=nd.value;document.getElementById('niv').textContent=ni.value;const n=nd.value*ni.value,s=n*15,m=Math.floor(s/60),r=s%60;document.getElementById('tot').textContent=n;document.getElementById('maos').textContent=n>1?'São '+n+' itens e só duas mãos.':'Um item dá para cuidar. E quando forem vinte?';document.getElementById('mao').textContent=(m?m+' min':'')+(m&&r?' ':'')+(r?r+' s':'')};
 nd.addEventListener('input',somar);ni.addEventListener('input',somar);somar();
