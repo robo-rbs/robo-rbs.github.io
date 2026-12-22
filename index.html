@@ -63,6 +63,14 @@ html.lenis,html.lenis body{height:auto}
 .nav-links>a,.dd>button{display:flex;align-items:center;gap:7px;color:#C9CFC2;text-decoration:none;font:500 15px Inter,sans-serif;padding:9px 14px;border-radius:10px;background:none;border:0;cursor:pointer;transition:color .2s,background .2s}
 .nav-links>a:hover,.dd>button:hover,.dd.open>button,.nav-links>a.cur{color:var(--lime);background:rgba(200,243,29,.07)}
 .navcta{display:flex;align-items:center;gap:10px}
+/* aviso de cookies */
+.ckb{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;padding:14px 16px;border:1px solid var(--ln);border-radius:14px;background:rgba(7,10,7,.97);box-shadow:0 14px 44px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px;line-height:1.45;color:#C9CFC2}
+.ckb[hidden]{display:none}
+.ckb p{flex:1 1 250px;margin:0}
+.ckb div{display:flex;gap:8px}
+.ckb button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--lime);background:var(--lime);color:#060806;font:700 14px Inter,sans-serif;cursor:pointer}
+.ckb button.nao{background:transparent;color:var(--ink);border-color:rgba(238,242,232,.4)}
+.lnk{background:none;border:0;padding:0;font:inherit;color:#B4BCAE;text-decoration:underline;cursor:pointer}
 .btn.gar{flex-direction:column;gap:3px;text-align:center;padding-block:14px}
 .btn.gar small{font:600 13px/1.3 Inter,sans-serif;text-wrap:balance}
 @media (max-width:480px){.btn.gar{padding-inline:12px}}
@@ -465,7 +473,7 @@ kbd{font:500 14px var(--mo);border:1px solid rgba(255,255,255,.25);border-bottom
 <footer class="wrap" style="padding-bottom:110px;text-align:center;font-size:13px;color:#8C9488">
 <p style="font:600 18px var(--mo);color:var(--ink);margin-bottom:14px">Robô RBS</p>
 <p>O Robô RBS é um produto independente e não tem vínculo com órgãos públicos, portais de licitação, o Google, a Anthropic ou a Hotmart. As marcas citadas são de seus respectivos donos. O robô não garante vitória em licitações.</p>
-<p style="margin-top:14px">Robô RBS é um produto da RBS Consultoria em Licitação Ltda · Aparecida de Goiânia/GO<br><a href="https://claude.ai/artifact/CrCxkqWLCDeEQ1D46yAsVL" style="color:#B4BCAE">Política de privacidade</a> · Suporte: responda ao e-mail do seu código</p>
+<p style="margin-top:14px">Robô RBS é um produto da RBS Consultoria em Licitação Ltda · Aparecida de Goiânia/GO<br><a href="https://claude.ai/artifact/CrCxkqWLCDeEQ1D46yAsVL" style="color:#B4BCAE">Política de privacidade</a> · <button type="button" class="lnk" id="ckpref">Preferências de cookies</button> · Suporte: responda ao e-mail do seu código</p>
 <p style="margin-top:8px">© 2026 RBS Consultoria em Licitação</p>
 </footer>
 
@@ -678,6 +686,27 @@ addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;ring.classList.add(
 document.addEventListener('pointerleave',()=>ring.classList.remove('on'));
 addEventListener('pointerdown',()=>ring.classList.add('down'));addEventListener('pointerup',()=>ring.classList.remove('down'));
 });
+</script>
+
+<div class="ckb" id="ckb" role="region" aria-label="Aviso de cookies" hidden>
+<p>Usamos cookies da Meta para medir as visitas que vêm dos nossos anúncios. Só ligamos se você aceitar.</p>
+<div><button type="button" class="nao" id="ckno">Recusar</button><button type="button" id="ckok">Aceitar</button></div>
+</div>
+<script>
+// Pixel da Meta (conta do Robô RBS): só carrega depois do "Aceitar". As compras são avisadas pela Hotmart.
+(()=>{
+const PIXEL='2806971123106646',K='rbs_cookies',b=document.getElementById('ckb');
+const ler=()=>{try{return localStorage.getItem(K)}catch(e){return null}},gravar=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+const ligar=()=>{
+  if(window.fbq){fbq('consent','grant');return}
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Robô RBS',value:97,currency:'BRL'});
+};
+document.getElementById('ckok').onclick=()=>{gravar('sim');b.hidden=true;ligar()};
+document.getElementById('ckno').onclick=()=>{gravar('nao');b.hidden=true;if(window.fbq)fbq('consent','revoke')};
+document.getElementById('ckpref').onclick=()=>{b.hidden=false;document.getElementById('ckno').focus()};
+const v=ler();if(v==='sim')ligar();else if(v!=='nao')b.hidden=false;
+})();
 </script>
 </body>
 </html>
